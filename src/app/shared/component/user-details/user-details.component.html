@@ -1,0 +1,66 @@
+<div class="row">
+  <div class="col-md-4">
+    <mat-card class="example-card mt-3">
+      <mat-card-title-group>
+        <mat-card-title>{{ userObj.userName }}</mat-card-title>
+        <img mat-card-lg-image [src]="userObj.profileImage" />
+      </mat-card-title-group>
+      <mat-card-content>
+        {{ userObj.userRole }}
+      </mat-card-content>
+      <mat-card-actions class="d-flex justify-content-between">
+        <button routerLink="edit" mat-raised-button color="primary">Edit</button>
+        <button (click)="onRemove()" mat-raised-button color="warn">Delete</button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+  <div class="col-md-8 mt-3">
+    <mat-card class="example-card">
+      <h4><strong>Basic Information</strong></h4>
+      <mat-card-title-group>
+        <mat-card-title class="mb-3"> experienceYears : {{ userObj.experienceYears }}</mat-card-title>
+        <mat-card-subtitle> <small>userId :</small>{{ userObj.userId }}</mat-card-subtitle>
+      </mat-card-title-group>
+      <strong>status : </strong>
+      <span class="badge"
+      [ngClass]="{  
+        'badge-success' : userObj.isActive,
+        'badge-warning' : userObj.isActive
+      }"
+      
+      >{{userObj.isActive ? 'active' : 'inactive'}}
+      
+      </span>
+    </mat-card>
+
+
+    <mat-card class="my-3">
+        <h3><strong>Skills</strong></h3>
+        <mat-chip-list aria-label="fish selection">
+            <mat-chip
+            *ngFor="let skills of userObj.skills" selected  
+            >{{skills}}</mat-chip>
+        </mat-chip-list>
+    </mat-card>
+
+    <mat-card>
+        <div class="row">
+            <div class="col-md-6">
+                <h4><strong>Current Address</strong></h4>
+                <p class="mb-2">{{userObj.address.current.country}}</p>
+                <p class="mb-2">{{userObj.address.current.state}}</p>
+                <p class="mb-2">{{userObj.address.current.city}}</p>
+                <p class="mb-2">{{userObj.address.current.zipcode}}</p>
+            </div>
+            <div class="col-md-6">
+                <h4><strong>Permanent Address</strong></h4>
+
+                <p class="mb-2">{{userObj.address.permanent.country}}</p>
+                <p class="mb-2">{{userObj.address.permanent.state}}</p>
+                <p class="mb-2">{{userObj.address.permanent.city}}</p>
+                <p class="mb-2">{{userObj.address.permanent.zipcode}}</p>
+            </div>
+        </div>
+    </mat-card>
+  </div>
+</div>
