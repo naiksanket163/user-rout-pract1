@@ -5,14 +5,30 @@
     <div class="form-group">
         <label for="userName"><strong>UserName</strong></label>
         <input formControlName="userName" type="text" class="form-control">
+
+        <strong class="text-danger" *ngIf="usersForm.controls['userName'].touched && usersForm.controls['userName'].hasError('required')">
+            UserName is required filled !!!
+        </strong>
+
+        
     </div>
     <div class="form-group">
         <label for="profileImage"><strong>User ImgUrl</strong></label>
         <input formControlName="profileImage" type="text" class="form-control">
+
+        <strong class="text-danger" *ngIf="usersForm.controls['profileImage'].touched && usersForm.controls['profileImage'].hasError('required')">
+            profileImage is required filled !!!
+        </strong>
+
     </div>
     <div class="form-group">
         <label for="userRole"><strong>UserRole</strong></label>
         <select formControlName="userRole" class="form-control" >
+
+            <strong class="text-danger" *ngIf="usersForm.controls['userRole'].touched && usersForm.controls['userRole'].hasError('required')">
+            userRole is required filled !!!
+        </strong>
+            
             <option value="1">1</option>
             <option value="2">2</option>
         </select>
@@ -20,17 +36,25 @@
     <div class="form-group">
         <label for="experienceYears"><strong>experienceYears</strong></label>
         <select formControlName="experienceYears" class="form-control" >
-            <option value="1 ">1</option>
+
+            <strong class="text-danger" *ngIf="usersForm.controls['experienceYears'].touched && usersForm.controls['experienceYears'].hasError('required')">
+            experienceYears is required filled !!!
+        </strong>
+            
+            <option value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
             <option value="4">4</option>
             <option value="5">5</option>
-
         </select>
     </div>
     <div class="form-group">
         <label for="isActive"><strong>isActive</strong></label>
         <select class="form-control" formControlName="isActive">
+
+            <strong class="text-danger" *ngIf="usersForm.controls['isActive'].touched && usersForm.controls['isActive'].hasError('required')">
+            isActive is required filled !!!
+        </strong>
             <option [ngValue]="true">Yes</option>
             <option [ngValue]="false">No</option>
 
@@ -38,13 +62,22 @@
     </div>
     <div class="form-group">
         <label for="profileDescription"><strong>profileDescription</strong></label>
-        <textarea type="text" formControlName="profileDescription" rows="4" class="form-control"></textarea>
+        <textarea type="text" formControlName="profileDescription" rows="4" class="form-control">
+
+            
+        </textarea>
+
+        <strong class="text-danger" *ngIf="usersForm.controls['profileDescription'].touched && usersForm.controls['profileDescription'].hasError('required')">
+            profileDescription is required filled !!!
+        </strong>
     </div>
     <h4><strong>Skills</strong></h4>
     <div formArrayName="skills">
         <div class="row mb-3" *ngFor="let skill of skillsArr.controls; let i = index">
             <div class="col-md-10">
                 <input [formControlName]="i" type="text" class="form-control">
+
+                
             </div>
             <div class="col-md-2" *ngIf="i > 0">
                 <button (click)="onRemove(i)"  type="button" mat-raised-button color="warn">Remove</button>
@@ -63,6 +96,7 @@
                 <h4><strong>Current Address</strong></h4>
                 <label for="country"><strong>Country</strong></label>
                 <input type="text" class="form-control" formControlName="country">
+
                 <label for="state"><strong>State</strong></label>
                 <input type="text" class="form-control" formControlName="state">
                 <label for="city"><strong>City</strong></label>
